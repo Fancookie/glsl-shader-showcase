@@ -28,6 +28,7 @@ camera.position.set(0, 0, 4);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping   = true;
 controls.dampingFactor   = 0.06;
+controls.enablePan       = false; // prevent accidental target-offset via right-drag
 controls.autoRotate      = true;
 controls.autoRotateSpeed = 0.8;
 
@@ -186,15 +187,16 @@ function animate(): void {
   // Animate dissolve threshold: full mesh → nothing → full mesh (~15 s cycle)
   dissolveMat.uniforms.uThreshold.value = Math.sin(t * 0.4) * 0.5 + 0.5;
 
-  // Breathe the aberration strength
-  chromaMat.uniforms.uStrength.value = 0.007 + 0.005 * Math.sin(t * 1.4);
+  // Breathe the aberration strength — strong enough to be clearly visible
+  chromaMat.uniforms.uStrength.value = 0.022 + 0.010 * Math.sin(t * 1.4);
 
   controls.update();
 
   if (activeShader === 3) {
     // ── Two-pass render ────────────────────────────────────────────────────
-    // Pass 1: render the 3-D scene (with Fresnel mat) into the render target
-    mesh.material = fresnelMat;
+    // Pass 1: render with displacement mat (orange↔blue gradient gives
+    // clearly separable RGB channels — Fresnel is too monochrome to show the effect)
+    mesh.material = displMat;
     renderer.setRenderTarget(rt);
     renderer.render(scene, camera);
     renderer.setRenderTarget(null);

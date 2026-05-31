@@ -32,8 +32,8 @@ void main() {
     float g = texture2D(tScene, vUv          ).g;         // green unchanged
     float b = texture2D(tScene, vUv + offset * 1.3).b;   // blue shifted inward (stronger)
 
-    // Vignette: cosine-based darkening toward corners
-    float vignette = smoothstep(0.85, 0.20, dist);
+    // Vignette: darken toward corners (center=1, far edge=0)
+    float vignette = 1.0 - smoothstep(0.40, 0.88, dist);
 
     gl_FragColor = vec4(r, g, b, 1.0) * vignette;
 }

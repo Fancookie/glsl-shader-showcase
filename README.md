@@ -51,7 +51,10 @@ No global installs, no build step needed for development.
 
 ## Screenshots
 
-> *(Add screenshots to `media/` and link here)*
+![Shader 1](media/Screenshot%202026-05-31%20142741.png)
+![Shader 2](media/Screenshot%202026-05-31%20142824.png)
+![Shader 3](media/Screenshot%202026-05-31%20145458.png)
+![Shader 4](media/Screenshot%202026-05-31%20145754.png)
 
 ---
 
